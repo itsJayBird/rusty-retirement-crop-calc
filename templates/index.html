@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crop Ratio Calculator</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Crop Ratio Calculator</h1>
+      </header>
+
+      <main>
+        <!-- Crop Management Section -->
+        <section class="crop-section">
+          <div class="section-header">
+            <h2>Crops</h2>
+            <button id="add-crop-btn" class="btn btn-primary">
+              + Add Crop
+            </button>
+          </div>
+          <div id="crops-container" class="crops-container">
+            <!-- Crops will be dynamically added here -->
+          </div>
+        </section>
+
+        <!-- Plot Size Input Section -->
+        <section class="plot-section">
+          <h2>Plot Sizes</h2>
+          <div class="plot-inputs">
+            <div class="plot-input-group">
+              <label for="plot-4x4">4x4 Plots</label>
+              <input
+                type="number"
+                id="plot-4x4"
+                min="0"
+                value="0"
+                class="plot-input"
+              />
+            </div>
+            <div class="plot-input-group">
+              <label for="plot-3x3">3x3 Plots</label>
+              <input
+                type="number"
+                id="plot-3x3"
+                min="0"
+                value="0"
+                class="plot-input"
+              />
+            </div>
+            <div class="plot-input-group">
+              <label for="plot-2x2">2x2 Plots</label>
+              <input
+                type="number"
+                id="plot-2x2"
+                min="0"
+                value="0"
+                class="plot-input"
+              />
+            </div>
+            <div class="plot-input-group">
+              <label for="plot-1x1">1x1 Plots</label>
+              <input
+                type="number"
+                id="plot-1x1"
+                min="0"
+                value="0"
+                class="plot-input"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- Calculate Button -->
+        <section class="calculate-section">
+          <button id="calculate-btn" class="btn btn-primary btn-large">
+            Calculate Crop Distribution
+          </button>
+        </section>
+
+        <!-- Results Section -->
+        <section
+          id="results-section"
+          class="results-section"
+          style="display: none"
+        >
+          <h2>Results</h2>
+          <div id="results-container">
+            <table id="results-table" class="results-table">
+              <thead>
+                <tr>
+                  <th>Crop</th>
+                  <th>Plots</th>
+                </tr>
+              </thead>
+              <tbody id="results-tbody">
+                <!-- Results will be populated here -->
+              </tbody>
+            </table>
+            <div id="total-plots-display" class="total-plots"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
